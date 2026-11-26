@@ -10,7 +10,7 @@ export const HEADER_AD_CREATIVES = [
 
 export const HEADER_AD_INTERVAL_MS = 8000;
 export const HEADER_AD_SMARTLINK = 'https://www.profitablecpmrate.com/fptf61s1k?key=c6c4c05ef1c8dfb208da70557431b997';
-export const MONETAG_ZONE = '12310837';
+export const MONETAG_ZONE = '12360467';
 
 export function getNextAdIndex(currentIndex, totalCount) {
   return (currentIndex + 1) % totalCount;

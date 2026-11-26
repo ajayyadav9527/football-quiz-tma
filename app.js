@@ -400,7 +400,7 @@ if (typeof document !== 'undefined') {
 
   // Share
   function shareGame() {
-    const url = 'https://t.me/ApexFootballQuizBot';
+    const url = 'https://t.me/ApexFootballQuizAjayBot';
     const text = `⚽ I scored ${state.best} PTS in Apex Football Quiz! Can you beat my football IQ?`;
     if (tg && typeof tg.openTelegramLink === 'function') {
       tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
