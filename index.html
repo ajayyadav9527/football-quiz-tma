@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Apex Football Quiz — 24/7 Telegram Mini App &amp; Trivia Arena</title>
+  <meta name="description" content="Test your football IQ across World Cup, Champions League, Famous Players, and Rules! Instant Telegram Mini App quiz with countdown timer, boosters, and daily challenges.">
+  <meta name="theme-color" content="#071124">
+  <!-- Monetag Domain Verification -->
+  <meta name="monetag" content="4c82b2bde24b3d6a6930e54f5bb74228">
+  <link rel="icon" type="image/png" href="./app_icon.png">
+  <link rel="apple-touch-icon" href="./app_icon.png">
+  <meta property="og:title" content="Apex Football Quiz — Football Trivia Arena">
+  <meta property="og:description" content="Beat the 15-second shot clock, chain streaks, and claim Rank #1 in Apex Football Quiz!">
+  <meta property="og:image" content="https://ajayyadav9527.github.io/football-quiz-tma/game_banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./style.css">
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <!-- Monetag Telegram Mini App Rewarded SDK -->
+  <script src="//libtl.com/sdk.js" data-zone="12310837" data-sdk="show_12310837"></script>
+</head>
+<body>
+  <!-- Fixed Rotating Header Ad Banner (Zero Popups, Adsterra Smartlink) -->
+  <aside id="fixed-header-ad-bar" role="banner" aria-label="Sponsored announcement" tabindex="0">
+    <div class="header-ad-slide active" data-ad-idx="0">
+      <span class="ad-badge sponsor">[SPONSOR]</span>
+      <span class="ad-icon" aria-hidden="true">⚽</span>
+      <span class="ad-text">Free Stadium Mystery Pack: +1 Hint &amp; +1 Extra Time!</span>
+      <span class="ad-cta">» Claim</span>
+    </div>
+    <div class="header-ad-slide" data-ad-idx="1">
+      <span class="ad-badge featured">[FEATURED]</span>
+      <span class="ad-icon" aria-hidden="true">🏆</span>
+      <span class="ad-text">Top Trending Telegram Mini Apps &amp; Football Games</span>
+      <span class="ad-cta">» Play Now</span>
+    </div>
+    <div class="header-ad-slide" data-ad-idx="2">
+      <span class="ad-badge bonus">[BONUS]</span>
+      <span class="ad-icon" aria-hidden="true">⚡</span>
+      <span class="ad-text">Unlock Double Points &amp; Golden Trophy Badges</span>
+      <span class="ad-cta">» Boost</span>
+    </div>
+    <div class="header-ad-slide" data-ad-idx="3">
+      <span class="ad-badge event">[EVENT]</span>
+      <span class="ad-icon" aria-hidden="true">🔥</span>
+      <span class="ad-text">Compete for Rank #1 in Football Quiz Royale</span>
+      <span class="ad-cta">» Join Now</span>
+    </div>
+  </aside>
+
+  <!-- Desktop Intro Sidebar -->
+  <aside class="intro">
+    <div class="mark">⚽</div>
+    <h1>Apex Football<br><span>Quiz Arena.</span></h1>
+    <p>Beat the countdown clock across World Cup legends, Champions League clubs, and official rules.</p>
+    <div class="rule"><span>1</span><p>Pick your topic<strong>Random Mix, Famous Players, World Cup, Clubs, or Rules.</strong></p></div>
+    <div class="rule"><span>2</span><p>Beat the clock<strong>Answer fast for streak multipliers and bonus points.</strong></p></div>
+    <div class="rule"><span>3</span><p>Use tactical boosters<strong>50/50 VAR Hint, +10s Extra Time, and Second Chance Revive.</strong></p></div>
+  </aside>
+
+  <!-- Main Mini App Shell -->
+  <main class="app">
+    <header>
+      <div class="brand">
+        <img src="./app_icon.png" alt="Apex Football Quiz Icon">
+        <div>
+          Apex Football Quiz
+          <small id="player-tag">⚡ READY FOR KICKOFF</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-sound" aria-label="Toggle sound">🔊</button>
+        <button class="icon-btn" id="btn-help" aria-label="How to play">?</button>
+      </div>
+    </header>
+
+    <nav aria-label="Game sections">
+      <button class="tab selected" data-view="play">⚽ Play</button>
+      <button class="tab" data-view="armory">🎁 Boosters</button>
+      <button class="tab" data-view="records">🏆 Stats</button>
+    </nav>
+
+    <!-- VIEW: PLAY -->
+    <section id="view-play" class="view">
+      <div class="scoreline">
+        <div><span class="label">MATCH SCORE</span><strong id="hud-score">0</strong></div>
+        <div class="best"><span class="label">BEST SCORE</span><strong id="hud-best">0</strong></div>
+      </div>
+
+      <div class="mission-bar">
+        <span>🎯</span>
+        <div class="m-title" id="mission-title">Mission 1: Score 200 Points</div>
+        <div class="m-prog" id="mission-prog">0 / 200</div>
+      </div>
+
+      <!-- Lobby Setup Panel -->
+      <div id="lobby-panel" class="card-box">
+        <span class="field-label">SELECT TOPIC</span>
+        <div class="pill-grid" id="cat-grid"></div>
+
+        <span class="field-label">DIFFICULTY</span>
+        <div class="pill-grid diff" id="diff-grid"></div>
+
+        <button class="primary-btn" id="btn-start-quiz">🚀 START 10-QUESTION MATCH</button>
+        <button class="secondary-btn" id="btn-daily-blitz" style="margin-top:8px;">⚡ PLAY DAILY BLITZ (5 QUESTIONS)</button>
+      </div>
+
+      <!-- Active Quiz Panel -->
+      <div id="quiz-panel" class="card-box" hidden>
+        <div class="quiz-head">
+          <div>
+            <span class="q-meta" id="q-counter">Question 1 of 10</span>
+            <span class="streak-pill" id="q-streak">🔥 0x</span>
+          </div>
+          <div class="qm-timer">
+            <svg viewBox="0 0 48 48">
+              <circle class="track" cx="24" cy="24" r="20"></circle>
+              <circle class="ring" id="timer-ring" cx="24" cy="24" r="20" stroke-dasharray="125.66" stroke-dashoffset="0"></circle>
+            </svg>
+            <b id="timer-val">15</b>
+          </div>
+        </div>
+
+        <div class="question-text" id="q-text">Loading question...</div>
+        <div class="options-list" id="options-list"></div>
+
+        <div class="booster-row" id="booster-row">
+          <button id="use-hint">🔍 50/50 (<span id="cnt-hint">2</span>)</button>
+          <button id="use-time">⏱️ +10s (<span id="cnt-time">2</span>)</button>
+        </div>
+
+        <div class="exp-box" id="q-exp" hidden></div>
+        <button class="primary-btn" id="btn-next-q" style="margin-top:12px;" hidden>NEXT QUESTION »</button>
+        <button class="secondary-btn" id="btn-revive-ad" style="margin-top:8px; border-color:var(--gold); color:var(--gold);" hidden>⚡ WATCH AD FOR SECOND CHANCE (+150 PTS)</button>
+      </div>
+
+      <!-- Match Result Panel -->
+      <div id="result-panel" class="card-box" hidden style="text-align:center;">
+        <div style="font-size:42px;">🏆</div>
+        <h2 style="margin:6px 0 4px;">FULL TIME!</h2>
+        <p id="res-summary" style="color:var(--muted); margin:0 0 14px; font-size:13.5px;"></p>
+        <div style="font-size:32px; font-weight:800; color:var(--gold); margin-bottom:14px;" id="res-final-score">0 PTS</div>
+        <button class="primary-btn" id="btn-play-again">⚽ PLAY AGAIN</button>
+        <button class="secondary-btn" id="btn-share-result" style="margin-top:8px;">📢 SHARE SCORE IN TELEGRAM</button>
+      </div>
+    </section>
+
+    <!-- VIEW: ARMORY / BOOSTERS -->
+    <section id="view-armory" class="view card-box" hidden>
+      <div class="product-row">
+        <div>
+          <h4>🎁 Daily Stadium Supply</h4>
+          <p id="daily-supply-status">Claim +1 Hint &amp; +1 Extra Time free today!</p>
+        </div>
+        <button class="buy-btn gold" id="btn-daily-supply">CLAIM</button>
+      </div>
+      <div class="product-row">
+        <div>
+          <h4>⚡ Sponsor Booster Drop (Monetag / Adsterra)</h4>
+          <p>Support the quiz &amp; get +1 Hint +1 Extra Time instantly.</p>
+        </div>
+        <button class="buy-btn" id="btn-sponsor-drop">GET FREE</button>
+      </div>
+      <div class="product-row">
+        <div>
+          <h4>🔍 50/50 VAR Hint Inventory</h4>
+          <p>Removes two wrong answers on tough questions.</p>
+        </div>
+        <strong id="inv-hints" style="color:var(--cyan);">2</strong>
+      </div>
+      <div class="product-row">
+        <div>
+          <h4>⏱️ +10s Extra Time Inventory</h4>
+          <p>Adds 10 seconds to the shot clock mid-question.</p>
+        </div>
+        <strong id="inv-times" style="color:var(--cyan);">2</strong>
+      </div>
+    </section>
+
+    <!-- VIEW: RECORDS -->
+    <section id="view-records" class="view card-box" hidden>
+      <div class="record-row"><span>Personal Best Score</span><strong id="rec-best">0</strong></div>
+      <div class="record-row"><span>Matches Played</span><strong id="rec-games">0</strong></div>
+      <div class="record-row"><span>Correct Answers</span><strong id="rec-correct">0</strong></div>
+      <div class="record-row"><span>Best Win Streak</span><strong id="rec-streak">0</strong></div>
+      <div class="record-row"><span>Missions Cleared</span><strong id="rec-missions">0 / 5</strong></div>
+      <button class="primary-btn" id="btn-share-stats" style="margin-top:14px;">📢 CHALLENGE FRIENDS</button>
+    </section>
+  </main>
+
+  <dialog id="help-dialog">
+    <button class="close-dlg" id="btn-close-help" aria-label="Close">×</button>
+    <h2 style="margin-top:0; color:var(--cyan);">How to Play</h2>
+    <p style="font-size:13.5px; line-height:1.5;">Choose a football topic and difficulty, then answer each question before the circular shot clock hits 0. Faster answers and consecutive correct streaks multiply your score!</p>
+    <p style="font-size:13.5px; line-height:1.5;">Use <strong>50/50 VAR Hint</strong> to eliminate two wrong options, or <strong>+10s Extra Time</strong> when stuck. Claim free boosters via Daily Supply or Sponsor Drop.</p>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
