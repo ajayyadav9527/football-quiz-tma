@@ -94,6 +94,11 @@
         <div class="m-prog" id="mission-prog">0 / 200</div>
       </div>
 
+      <!-- Incoming Challenge Banner -->
+      <div id="challenge-banner" hidden style="background:rgba(255,215,0,0.14); border:1px solid var(--gold); border-radius:12px; padding:8px 12px; margin-bottom:12px; font-size:12px; font-weight:700; color:var(--gold); text-align:center;">
+        ⚡ CHALLENGE: BEAT <span id="challenge-target">500</span> PTS TO WIN!
+      </div>
+
       <!-- Lobby Setup Panel -->
       <div id="lobby-panel" class="card-box">
         <span class="field-label">SELECT TOPIC</span>
@@ -104,6 +109,7 @@
 
         <button class="primary-btn" id="btn-start-quiz">🚀 START 10-QUESTION MATCH</button>
         <button class="secondary-btn" id="btn-daily-blitz" style="margin-top:8px;">⚡ PLAY DAILY BLITZ (5 QUESTIONS)</button>
+        <button class="secondary-btn" id="btn-invite-friend" style="margin-top:8px; border-color:var(--green); color:var(--green);">🎁 INVITE FRIEND (+1 HINT &amp; +1 TIME)</button>
       </div>
 
       <!-- Active Quiz Panel -->
@@ -185,7 +191,16 @@
       <div class="record-row"><span>Correct Answers</span><strong id="rec-correct">0</strong></div>
       <div class="record-row"><span>Best Win Streak</span><strong id="rec-streak">0</strong></div>
       <div class="record-row"><span>Missions Cleared</span><strong id="rec-missions">0 / 5</strong></div>
-      <button class="primary-btn" id="btn-share-stats" style="margin-top:14px;">📢 CHALLENGE FRIENDS</button>
+      <button class="primary-btn" id="btn-share-stats" style="margin-top:14px;">📢 CHALLENGE FRIENDS (+BONUS)</button>
+      <button class="secondary-btn" id="btn-pin-home" style="margin-top:8px;" hidden>📲 ADD TO HOME SCREEN</button>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);">
+        <div style="font-size:11px; font-weight:700; color:var(--cyan); margin-bottom:8px; letter-spacing:0.05em;">🎮 MORE FREE MINI APPS</div>
+        <div style="display:flex; gap:8px;">
+          <a class="secondary-btn" href="https://t.me/ApexSerpent3DRoyaleBot" target="_blank" rel="noopener" style="text-decoration:none; text-align:center; font-size:11.5px; padding:9px 6px;">🐍 Serpent 3D</a>
+          <a class="secondary-btn" href="https://t.me/OrbitMergeAjayBot" target="_blank" rel="noopener" style="text-decoration:none; text-align:center; font-size:11.5px; padding:9px 6px;">🪐 Orbit Merge</a>
+        </div>
+      </div>
     </section>
   </main>
 

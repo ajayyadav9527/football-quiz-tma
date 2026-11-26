@@ -35,6 +35,7 @@ const state = loadState() || {
   hints: 2,
   times: 2,
   lastDailyTs: 0,
+  shareBonusClaimed: false,
   muted: false
 };
 
@@ -105,8 +106,9 @@ if (typeof document !== 'undefined') {
   let timerId = null;
   let answered = false;
 
-  // Telegram WebApp integration
+  // Telegram WebApp integration & deep-link challenge parsing
   const tg = window.Telegram?.WebApp;
+  const startParam = tg?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get('beat') || '';
   if (tg) {
     try {
       tg.ready();
@@ -115,7 +117,22 @@ if (typeof document !== 'undefined') {
       if (user) {
         $('#player-tag').textContent = `💬 ${(user.username || user.first_name || 'PLAYER').toUpperCase()}`;
       }
+      if (typeof tg.addToHomeScreen === 'function') {
+        const pinBtn = $('#btn-pin-home');
+        if (pinBtn) {
+          pinBtn.hidden = false;
+          pinBtn.onclick = () => { try { tg.addToHomeScreen(); } catch {} };
+        }
+      }
     } catch {}
+  }
+  const beatMatch = String(startParam).match(/(\d+)/);
+  if (beatMatch) {
+    const targetPts = parseInt(beatMatch[1], 10);
+    if (targetPts > 0) {
+      $('#challenge-target').textContent = targetPts;
+      $('#challenge-banner').hidden = false;
+    }
   }
 
   // Fixed Rotating Header Ad Banner
@@ -398,10 +415,20 @@ if (typeof document !== 'undefined') {
     updateHUD();
   };
 
-  // Share
+  // Share & Viral Referral Bonus
   function shareGame() {
-    const url = 'https://t.me/ApexFootballQuizAjayBot';
-    const text = `⚽ I scored ${state.best} PTS in Apex Football Quiz! Can you beat my football IQ?`;
+    const challengeScore = Math.max(200, state.best);
+    const url = `https://t.me/ApexFootballQuizAjayBot?startapp=beat_${challengeScore}`;
+    const text = `⚽ I scored ${challengeScore} PTS in Apex Football Quiz! Can you beat my score?`;
+    if (!state.shareBonusClaimed) {
+      state.shareBonusClaimed = true;
+      state.hints += 1;
+      state.times += 1;
+      saveState();
+      updateHUD();
+      const invBtn = $('#btn-invite-friend');
+      if (invBtn) invBtn.textContent = '✅ BONUS CLAIMED! INVITE MORE FRIENDS';
+    }
     if (tg && typeof tg.openTelegramLink === 'function') {
       tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
     } else {
@@ -433,6 +460,7 @@ if (typeof document !== 'undefined') {
   };
   $('#btn-share-result').onclick = shareGame;
   $('#btn-share-stats').onclick = shareGame;
+  if ($('#btn-invite-friend')) $('#btn-invite-friend').onclick = shareGame;
 
   $('#btn-sound').onclick = () => {
     state.muted = !state.muted;
