@@ -3,49 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Apex Football Quiz — 24/7 Telegram Mini App &amp; Trivia Arena</title>
-  <meta name="description" content="Test your football IQ across World Cup, Champions League, Famous Players, and Rules! Instant Telegram Mini App quiz with countdown timer, boosters, and daily challenges.">
+  <title>Apex Football Quiz | Free Football Trivia</title>
+  <meta name="description" content="Play free football trivia in your browser or Telegram. Pick World Cup, Champions League, players or rules, then challenge a friend to beat your score.">
+  <link rel="canonical" href="https://ajayyadav9527.github.io/football-quiz-tma/">
   <meta name="theme-color" content="#071124">
   <!-- Monetag Domain Verification -->
   <meta name="monetag" content="4c82b2bde24b3d6a6930e54f5bb74228">
   <link rel="icon" type="image/png" href="./app_icon.png">
   <link rel="apple-touch-icon" href="./app_icon.png">
   <meta property="og:title" content="Apex Football Quiz — Football Trivia Arena">
-  <meta property="og:description" content="Beat the 15-second shot clock, chain streaks, and claim Rank #1 in Apex Football Quiz!">
+  <meta property="og:description" content="Play a timed football quiz and challenge a friend to beat your score.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ajayyadav9527.github.io/football-quiz-tma/">
   <meta property="og:image" content="https://ajayyadav9527.github.io/football-quiz-tma/game_banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./style.css">
   <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   <!-- Monetag Telegram Mini App Rewarded SDK (Bot: @ApexFootballQuizAjayBot | Zone: 12360467) -->
-  <script src="//libtl.com/sdk.js" data-zone="12360467" data-sdk="show_12360467"></script>
+  <script async src="//libtl.com/sdk.js" data-zone="12360467" data-sdk="show_12360467"></script>
 </head>
 <body>
   <!-- Fixed Rotating Header Ad Banner (Zero Popups, Adsterra Smartlink) -->
-  <aside id="fixed-header-ad-bar" role="banner" aria-label="Sponsored announcement" tabindex="0">
+  <aside id="fixed-header-ad-bar" role="link" aria-label="Open external sponsor offer" tabindex="0">
     <div class="header-ad-slide active" data-ad-idx="0">
       <span class="ad-badge sponsor">[SPONSOR]</span>
       <span class="ad-icon" aria-hidden="true">⚽</span>
-      <span class="ad-text">Free Stadium Mystery Pack: +1 Hint &amp; +1 Extra Time!</span>
-      <span class="ad-cta">» Claim</span>
+      <span class="ad-text">Apex Football Quiz sponsor offer</span>
+      <span class="ad-cta">Visit sponsor ↗</span>
     </div>
     <div class="header-ad-slide" data-ad-idx="1">
-      <span class="ad-badge featured">[FEATURED]</span>
+      <span class="ad-badge featured">[SPONSOR]</span>
       <span class="ad-icon" aria-hidden="true">🏆</span>
-      <span class="ad-text">Top Trending Telegram Mini Apps &amp; Football Games</span>
-      <span class="ad-cta">» Play Now</span>
+      <span class="ad-text">Featured sponsor offer</span>
+      <span class="ad-cta">Visit sponsor ↗</span>
     </div>
     <div class="header-ad-slide" data-ad-idx="2">
-      <span class="ad-badge bonus">[BONUS]</span>
+      <span class="ad-badge bonus">[SPONSOR]</span>
       <span class="ad-icon" aria-hidden="true">⚡</span>
-      <span class="ad-text">Unlock Double Points &amp; Golden Trophy Badges</span>
-      <span class="ad-cta">» Boost</span>
+      <span class="ad-text">Explore a sponsor offer</span>
+      <span class="ad-cta">Visit sponsor ↗</span>
     </div>
     <div class="header-ad-slide" data-ad-idx="3">
-      <span class="ad-badge event">[EVENT]</span>
+      <span class="ad-badge event">[SPONSOR]</span>
       <span class="ad-icon" aria-hidden="true">🔥</span>
-      <span class="ad-text">Compete for Rank #1 in Football Quiz Royale</span>
-      <span class="ad-cta">» Join Now</span>
+      <span class="ad-text">Support Apex Football Quiz</span>
+      <span class="ad-cta">Visit sponsor ↗</span>
     </div>
   </aside>
 
@@ -81,6 +84,8 @@
       <button class="tab" data-view="records">🏆 Stats</button>
     </nav>
 
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
     <!-- VIEW: PLAY -->
     <section id="view-play" class="view">
       <div class="scoreline">
@@ -95,8 +100,8 @@
       </div>
 
       <!-- Incoming Challenge Banner -->
-      <div id="challenge-banner" hidden style="background:rgba(255,215,0,0.14); border:1px solid var(--gold); border-radius:12px; padding:8px 12px; margin-bottom:12px; font-size:12px; font-weight:700; color:var(--gold); text-align:center;">
-        ⚡ CHALLENGE: BEAT <span id="challenge-target">500</span> PTS TO WIN!
+      <div id="challenge-banner" class="friend-challenge" hidden>
+        <span>Friend challenge</span><strong>Beat <span id="challenge-target"></span> points</strong>
       </div>
 
       <!-- Lobby Setup Panel -->
@@ -107,9 +112,34 @@
         <span class="field-label">DIFFICULTY</span>
         <div class="pill-grid diff" id="diff-grid"></div>
 
-        <button class="primary-btn" id="btn-start-quiz">🚀 START 10-QUESTION MATCH</button>
-        <button class="secondary-btn" id="btn-daily-blitz" style="margin-top:8px;">⚡ PLAY DAILY BLITZ (5 QUESTIONS)</button>
+        <div class="match-actions">
+          <button class="primary-btn" id="btn-start-quiz">Start match <small>10 questions</small></button>
+          <button class="secondary-btn" id="btn-daily-blitz">Quick blitz <small>5 questions</small></button>
+        </div>
         <button class="secondary-btn" id="btn-invite-friend" style="margin-top:8px; border-color:var(--green); color:var(--green);">🎁 INVITE FRIEND (+1 HINT &amp; +1 TIME)</button>
+
+        <!-- 7-Day Login Streak Ladder -->
+        <section id="login-streak-box" class="streak-card" aria-label="7-Day Login Streak">
+          <div class="streak-head">
+            <span>📅 7-DAY LOGIN STREAK</span>
+            <strong id="streak-status-label">Day 1 Ready</strong>
+          </div>
+          <div class="streak-grid" id="streak-grid"></div>
+          <div class="streak-actions">
+            <button class="buy-btn gold" id="btn-claim-streak">CLAIM DAY 1</button>
+            <button class="buy-btn" id="btn-streak-2x-ad" hidden>🎬 2X STREAK (AD)</button>
+            <button class="buy-btn" id="btn-streak-repair-ad" hidden>🛡️ REPAIR STREAK (AD)</button>
+          </div>
+        </section>
+
+        <!-- Cross-App Promotion Strip -->
+        <section class="cross-promo-strip" aria-label="More Free Mini Apps">
+          <div class="cross-promo-title">🎮 MORE FREE MINI APPS</div>
+          <div class="cross-promo-grid">
+            <a class="secondary-btn promo-link" data-promo="orbit" href="https://t.me/OrbitMergeAjayBot?startapp=from_quiz" target="_blank" rel="noopener">🪐 Orbit Merge</a>
+            <a class="secondary-btn promo-link" data-promo="serpent" href="https://t.me/ApexSerpent3DRoyaleBot?startapp=from_quiz" target="_blank" rel="noopener">🐍 Serpent 3D</a>
+          </div>
+        </section>
       </div>
 
       <!-- Active Quiz Panel -->
@@ -138,7 +168,7 @@
 
         <div class="exp-box" id="q-exp" hidden></div>
         <button class="primary-btn" id="btn-next-q" style="margin-top:12px;" hidden>NEXT QUESTION »</button>
-        <button class="secondary-btn" id="btn-revive-ad" style="margin-top:8px; border-color:var(--gold); color:var(--gold);" hidden>⚡ WATCH AD FOR SECOND CHANCE (+150 PTS)</button>
+        <button class="secondary-btn" id="btn-revive-ad" style="margin-top:8px; border-color:var(--gold); color:var(--gold);" hidden>🛡️ WATCH AD: STREAK SHIELD + REVIVE (+150 PTS)</button>
       </div>
 
       <!-- Match Result Panel -->
@@ -147,8 +177,21 @@
         <h2 style="margin:6px 0 4px;">FULL TIME!</h2>
         <p id="res-summary" style="color:var(--muted); margin:0 0 14px; font-size:13.5px;"></p>
         <div style="font-size:32px; font-weight:800; color:var(--gold); margin-bottom:14px;" id="res-final-score">0 PTS</div>
+        <p class="challenge-result" id="challenge-result" role="status" hidden></p>
+        <button class="buy-btn gold full-btn" id="btn-double-score" style="margin-bottom:8px;" hidden>🎬 WATCH AD: 2X MATCH SCORE</button>
         <button class="primary-btn" id="btn-play-again">⚽ PLAY AGAIN</button>
         <button class="secondary-btn" id="btn-share-result" style="margin-top:8px;">📢 SHARE SCORE IN TELEGRAM</button>
+        <button class="secondary-btn" id="btn-copy-challenge" type="button">Copy browser challenge link</button>
+        <input id="challenge-copy-link" class="challenge-copy-link" aria-label="Browser challenge link" type="url" readonly hidden>
+        <button class="secondary-btn" id="btn-share-story" style="margin-top:8px; border-color:var(--cyan); color:var(--cyan);" hidden>📸 SHARE TO STORY</button>
+
+        <section class="cross-promo-strip" aria-label="More Free Mini Apps">
+          <div class="cross-promo-title">🎮 MORE FREE MINI APPS</div>
+          <div class="cross-promo-grid">
+            <a class="secondary-btn promo-link" data-promo="orbit" href="https://t.me/OrbitMergeAjayBot?startapp=from_quiz" target="_blank" rel="noopener">🪐 Orbit Merge</a>
+            <a class="secondary-btn promo-link" data-promo="serpent" href="https://t.me/ApexSerpent3DRoyaleBot?startapp=from_quiz" target="_blank" rel="noopener">🐍 Serpent 3D</a>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -159,14 +202,17 @@
           <h4>🎁 Daily Stadium Supply</h4>
           <p id="daily-supply-status">Claim +1 Hint &amp; +1 Extra Time free today!</p>
         </div>
-        <button class="buy-btn gold" id="btn-daily-supply">CLAIM</button>
+        <div class="product-actions">
+          <button class="buy-btn gold" id="btn-daily-supply">CLAIM</button>
+          <button class="buy-btn" id="btn-daily-supply-2x">🎬 2X VIA AD</button>
+        </div>
       </div>
       <div class="product-row">
         <div>
-          <h4>⚡ Sponsor Booster Drop (Monetag / Adsterra)</h4>
-          <p>Support the quiz &amp; get +1 Hint +1 Extra Time instantly.</p>
+          <h4>⚡ Sponsor Booster Drop</h4>
+          <p>Watch an optional ad to get +1 Hint &amp; +1 Extra Time.</p>
         </div>
-        <button class="buy-btn" id="btn-sponsor-drop">GET FREE</button>
+        <button class="buy-btn" id="btn-sponsor-drop">🎬 WATCH AD</button>
       </div>
       <div class="product-row">
         <div>
@@ -182,6 +228,22 @@
         </div>
         <strong id="inv-times" style="color:var(--cyan);">2</strong>
       </div>
+
+      <section id="daily-missions-section" class="sub-section" aria-label="Daily Missions">
+        <div class="sub-section-head">
+          <span>🎯 DAILY MISSIONS</span>
+          <strong id="daily-missions-summary">0 / 3</strong>
+        </div>
+        <div id="daily-missions-list" class="daily-missions-list"></div>
+      </section>
+
+      <section id="theme-selector-section" class="sub-section" aria-label="Pitch and Jersey Themes">
+        <div class="sub-section-head">
+          <span>🎨 PITCH &amp; JERSEY THEMES</span>
+          <strong id="active-theme-label">Neon Stadium</strong>
+        </div>
+        <div id="theme-grid" class="theme-grid"></div>
+      </section>
     </section>
 
     <!-- VIEW: RECORDS -->
@@ -191,16 +253,18 @@
       <div class="record-row"><span>Correct Answers</span><strong id="rec-correct">0</strong></div>
       <div class="record-row"><span>Best Win Streak</span><strong id="rec-streak">0</strong></div>
       <div class="record-row"><span>Missions Cleared</span><strong id="rec-missions">0 / 5</strong></div>
+      <div class="record-row"><span>Daily Missions Today</span><strong id="rec-daily-missions">0 / 3</strong></div>
+      <div class="record-row"><span>Login Streak</span><strong id="rec-login-streak">0 Days</strong></div>
       <button class="primary-btn" id="btn-share-stats" style="margin-top:14px;">📢 CHALLENGE FRIENDS (+BONUS)</button>
       <button class="secondary-btn" id="btn-pin-home" style="margin-top:8px;" hidden>📲 ADD TO HOME SCREEN</button>
 
-      <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);">
-        <div style="font-size:11px; font-weight:700; color:var(--cyan); margin-bottom:8px; letter-spacing:0.05em;">🎮 MORE FREE MINI APPS</div>
-        <div style="display:flex; gap:8px;">
-          <a class="secondary-btn" href="https://t.me/ApexSerpent3DRoyaleBot" target="_blank" rel="noopener" style="text-decoration:none; text-align:center; font-size:11.5px; padding:9px 6px;">🐍 Serpent 3D</a>
-          <a class="secondary-btn" href="https://t.me/OrbitMergeAjayBot" target="_blank" rel="noopener" style="text-decoration:none; text-align:center; font-size:11.5px; padding:9px 6px;">🪐 Orbit Merge</a>
+      <section class="cross-promo-strip" aria-label="More Free Mini Apps">
+        <div class="cross-promo-title">🎮 MORE FREE MINI APPS</div>
+        <div class="cross-promo-grid">
+          <a class="secondary-btn promo-link" data-promo="orbit" href="https://t.me/OrbitMergeAjayBot?startapp=from_quiz" target="_blank" rel="noopener">🪐 Orbit Merge</a>
+          <a class="secondary-btn promo-link" data-promo="serpent" href="https://t.me/ApexSerpent3DRoyaleBot?startapp=from_quiz" target="_blank" rel="noopener">🐍 Serpent 3D</a>
         </div>
-      </div>
+      </section>
     </section>
   </main>
 
