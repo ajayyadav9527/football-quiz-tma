@@ -177,6 +177,33 @@ header {
   font-weight: 500;
   color: var(--cyan);
 }
+.brand .player-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+.brand .player-avatar,
+.brand .player-avatar-fallback {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 243, 255, 0.65);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.18);
+}
+.brand .player-avatar { object-fit: cover; }
+.brand .player-avatar-fallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(0, 243, 255, 0.32), rgba(0, 230, 118, 0.28));
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.brand .player-avatar[hidden],
+.brand .player-avatar-fallback[hidden] { display: none; }
 .header-actions { display: flex; gap: 8px; }
 .icon-btn {
   width: 34px; height: 34px; border-radius: 50%;

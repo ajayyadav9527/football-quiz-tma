@@ -409,7 +409,38 @@ if (typeof document !== 'undefined') {
       tg.expand();
       const user = tg.initDataUnsafe?.user;
       if (user) {
-        $('#player-tag').textContent = `💬 ${(user.username || user.first_name || 'PLAYER').toUpperCase()}`;
+        const displayName = (user.username || user.first_name || 'PLAYER').toUpperCase();
+        const playerTagName = $('#player-tag-name');
+        const playerAvatar = $('#player-avatar');
+        const avatarFallback = $('#player-avatar-fallback');
+        if (playerTagName) playerTagName.textContent = `💬 ${displayName}`;
+
+        const initials = [user.first_name, user.last_name]
+          .filter(Boolean)
+          .map((part) => String(part).trim()[0] || '')
+          .join('')
+          .slice(0, 2)
+          .toUpperCase() || displayName.slice(0, 1) || '⚽';
+        if (avatarFallback) avatarFallback.textContent = initials;
+
+        let photoUrl = '';
+        try {
+          const candidate = new URL(user.photo_url || '');
+          if (candidate.protocol === 'https:' && candidate.hostname === 't.me' && candidate.pathname.startsWith('/i/userpic/')) {
+            photoUrl = candidate.href;
+          }
+        } catch {}
+
+        if (photoUrl && playerAvatar) {
+          playerAvatar.addEventListener('error', () => {
+            playerAvatar.hidden = true;
+            if (avatarFallback) avatarFallback.hidden = false;
+          }, { once: true });
+          playerAvatar.src = photoUrl;
+          playerAvatar.hidden = false;
+        } else if (avatarFallback) {
+          avatarFallback.hidden = false;
+        }
       }
       if (typeof tg.addToHomeScreen === 'function') {
         const pinBtn = $('#btn-pin-home');
