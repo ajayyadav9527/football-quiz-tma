@@ -736,3 +736,145 @@ body[data-theme="crimson_derby"] {
   background: #0a1529;
   color: #fff;
 }
+
+/* Match-day UI refresh: clearer hierarchy, calmer surfaces, and stronger touch targets. */
+.app {
+  background: linear-gradient(155deg, rgba(17, 36, 68, 0.98), rgba(9, 20, 40, 0.98));
+  border-color: rgba(79, 214, 255, 0.32);
+}
+
+.brand img {
+  box-shadow: 0 0 18px rgba(0, 243, 255, 0.16);
+}
+
+.tab,
+.icon-btn,
+.pill-btn,
+.primary-btn,
+.secondary-btn,
+.opt-btn,
+.booster-row button,
+.buy-btn {
+  transition: transform 140ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.tab { min-height: 42px; }
+
+.tab:hover,
+.icon-btn:hover,
+.pill-btn:hover,
+.secondary-btn:hover,
+.opt-btn:hover:not(:disabled),
+.booster-row button:hover:not(:disabled) {
+  border-color: rgba(0, 243, 255, 0.72);
+  box-shadow: 0 5px 16px rgba(0, 243, 255, 0.11);
+}
+
+.scoreline {
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: linear-gradient(115deg, rgba(7, 17, 36, 0.82), rgba(14, 38, 65, 0.72));
+}
+
+.mission-bar {
+  border-color: rgba(0, 243, 255, 0.3);
+  background: linear-gradient(100deg, rgba(0, 243, 255, 0.1), rgba(0, 230, 118, 0.06));
+}
+
+#lobby-panel,
+#quiz-panel,
+#result-panel {
+  border-color: rgba(120, 190, 255, 0.16);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+
+.pill-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  background: rgba(7, 17, 36, 0.72);
+}
+
+.pill-btn.active {
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(0, 230, 118, 0.13));
+  box-shadow: inset 0 0 0 1px rgba(0, 243, 255, 0.12), 0 0 14px rgba(0, 243, 255, 0.08);
+}
+
+.match-actions button { min-height: 56px; }
+
+#btn-start-quiz {
+  box-shadow: 0 7px 18px rgba(0, 230, 118, 0.18);
+}
+
+#btn-invite-friend {
+  min-height: 44px;
+  background: rgba(0, 230, 118, 0.08);
+}
+
+.streak-card {
+  border-color: rgba(255, 215, 0, 0.22);
+  background: linear-gradient(135deg, rgba(7, 17, 36, 0.68), rgba(40, 34, 17, 0.28));
+}
+
+.opt-btn { min-height: 48px; }
+
+.app :where(button, a):focus-visible {
+  outline: 3px solid rgba(0, 243, 255, 0.9);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: calc(50px + env(safe-area-inset-top, 0px)) 0 calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app {
+    width: min(100%, 520px);
+    min-height: calc(100dvh - 50px - env(safe-area-inset-top, 0px));
+    padding: 14px clamp(12px, 4vw, 18px) calc(16px + env(safe-area-inset-bottom, 0px));
+    border-radius: 18px 18px 0 0;
+    border-bottom: 0;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  header {
+    padding: 2px 2px 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .brand { font-size: clamp(16px, 4.5vw, 19px); }
+
+  nav {
+    position: sticky;
+    top: calc(38px + env(safe-area-inset-top, 0px));
+    z-index: 20;
+    margin: 9px 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+  }
+
+  .scoreline { margin-bottom: 9px; }
+  .mission-bar { margin-bottom: 10px; }
+  .card-box { padding: 12px; }
+  .pill-grid { gap: 7px; margin-bottom: 11px; }
+  .pill-grid.diff { gap: 5px; }
+  .pill-grid.diff .pill-btn { min-height: 42px; padding-inline: 4px; }
+  .match-actions { gap: 7px; }
+  .match-actions button { min-height: 54px; font-size: 13px; }
+  .match-actions small { font-size: 0.68rem; }
+  .streak-grid { gap: 5px; }
+  .cross-promo-strip { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .icon-btn,
+  .pill-btn,
+  .primary-btn,
+  .secondary-btn,
+  .opt-btn,
+  .booster-row button,
+  .buy-btn {
+    transition: none;
+  }
+}
