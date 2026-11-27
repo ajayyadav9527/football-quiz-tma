@@ -316,6 +316,11 @@ def run():
             page.evaluate("() => { window.show_12360467 = async () => ({ completed: true }); }")
             page.click("#btn-double-score")
             page.wait_for_timeout(150)
+            assert page.locator("#res-final-score").text_content() == pre_double_text
+
+            page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'valued' }); }")
+            page.click("#btn-double-score")
+            page.wait_for_timeout(150)
             assert page.locator("#res-final-score").text_content() == f"{pre_double_score * 2} PTS"
             assert page.locator("#btn-double-score").is_disabled()
 
@@ -355,7 +360,7 @@ def run():
             page.wait_for_timeout(150)
             assert int(page.locator("#inv-hints").text_content()) == hints_before, "Undefined ad return must NOT grant sponsor drop"
 
-            page.evaluate("() => { window.show_12360467 = async () => true; }")
+            page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'valued' }); }")
             page.click("#btn-sponsor-drop")
             page.wait_for_timeout(150)
             assert int(page.locator("#inv-hints").text_content()) == hints_before + 1
@@ -370,7 +375,12 @@ def run():
             page.wait_for_timeout(150)
             assert page.evaluate("document.body.dataset.theme || ''") == "", "Closed ad must not activate theme trial"
 
-            page.evaluate("() => { window.show_12360467 = async () => true; }")
+            page.evaluate("() => { window.show_12360467 = async () => ({ completed: true }); }")
+            page.click('button[data-theme-id="emerald_pitch"]')
+            page.wait_for_timeout(150)
+            assert page.evaluate("document.body.dataset.theme || ''") == "", "Generic completion must not activate theme trial"
+
+            page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'valued' }); }")
             page.click('button[data-theme-id="emerald_pitch"]')
             page.wait_for_timeout(150)
             assert page.evaluate("document.body.dataset.theme") == "emerald_pitch"

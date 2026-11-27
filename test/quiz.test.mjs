@@ -59,8 +59,8 @@ test('completedMonetagReward strictly validates completion signals', () => {
   assert.equal(HEADER_AD_INTERVAL_MS, 8000);
   assert.equal(getNextAdIndex(3, 4), 0);
 
-  assert.equal(completedMonetagReward(true), true);
-  assert.equal(completedMonetagReward({ completed: true }), true);
+  assert.equal(completedMonetagReward(true), false);
+  assert.equal(completedMonetagReward({ completed: true }), false);
   assert.equal(completedMonetagReward({ reward_event_type: 'valued' }), true);
 
   assert.equal(completedMonetagReward(false), false);
@@ -84,14 +84,14 @@ test('showMonetagRewarded enforces strict completion gating and never throws', a
 
     globalThis.window.show_12360467 = async () => true;
     res = await showMonetagRewarded();
-    assert.equal(res.completed, true);
+    assert.equal(res.completed, false);
 
     globalThis.window.show_12360467 = async () => ({ completed: true });
     res = await showMonetagRewarded();
-    assert.equal(res.completed, true);
+    assert.equal(res.completed, false);
 
     // Falsy / closed / undefined must NEVER coerce to valued
-    for (const badVal of [undefined, false, null, { reward_event_type: 'closed' }, { completed: false }]) {
+    for (const badVal of [undefined, false, null, { reward_event_type: 'closed' }, { completed: false }, { completed: true }]) {
       globalThis.window.show_12360467 = async () => badVal;
       res = await showMonetagRewarded();
       assert.equal(res.completed, false);

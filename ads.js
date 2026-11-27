@@ -30,7 +30,8 @@ if (typeof document !== 'undefined') {
 }
 
 export function completedMonetagReward(result) {
-  return result === true || result?.completed === true || result?.reward_event_type === 'valued';
+  // Monetag's documented payable completion signal; generic booleans are not proof.
+  return result?.reward_event_type === 'valued';
 }
 
 function buildRewardPayload(requestVar) {
