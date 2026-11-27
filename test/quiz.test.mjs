@@ -24,6 +24,12 @@ import {
   HEADER_AD_CREATIVES,
   HEADER_AD_INTERVAL_MS,
   HEADER_AD_SMARTLINK,
+  HEADER_SMARTLINK_COOLDOWN_MS,
+  canOpenHeaderSmartlink,
+  markHeaderSmartlinkOpened,
+  REWARDED_AD_COOLDOWN_MS,
+  canShowRewardedAd,
+  markRewardedAdValued,
   MONETAG_ZONE,
   getNextAdIndex,
   completedMonetagReward,
@@ -70,6 +76,32 @@ test('completedMonetagReward strictly validates completion signals', () => {
   assert.equal(completedMonetagReward(''), false);
   assert.equal(completedMonetagReward({ completed: false }), false);
   assert.equal(completedMonetagReward({ reward_event_type: 'closed' }), false);
+});
+
+test('partner link is capped to one open per minute per app session', () => {
+  const values = new Map();
+  const storage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value)
+  };
+  assert.equal(HEADER_SMARTLINK_COOLDOWN_MS, 60_000);
+  assert.equal(canOpenHeaderSmartlink(100_000, storage), true);
+  markHeaderSmartlinkOpened(100_000, storage);
+  assert.equal(canOpenHeaderSmartlink(159_999, storage), false);
+  assert.equal(canOpenHeaderSmartlink(160_000, storage), true);
+});
+
+test('valued rewarded ads have a one-minute session frequency cap', () => {
+  const values = new Map();
+  const storage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value)
+  };
+  assert.equal(REWARDED_AD_COOLDOWN_MS, 60_000);
+  assert.equal(canShowRewardedAd(100_000, storage), true);
+  markRewardedAdValued(100_000, storage);
+  assert.equal(canShowRewardedAd(159_999, storage), false);
+  assert.equal(canShowRewardedAd(160_000, storage), true);
 });
 
 test('showMonetagRewarded enforces strict completion gating and never throws', async () => {

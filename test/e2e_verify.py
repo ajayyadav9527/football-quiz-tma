@@ -278,6 +278,7 @@ def run():
             assert len(page.evaluate("window.__e2eSpies.tgOpenLinkCalls")) == 0
 
             # Test VALUED ad -> +150 PTS + Streak Shield restores 1x!
+            page.evaluate("() => sessionStorage.removeItem('football_quiz_rewarded_last_valued_ts')")
             page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'valued' }); }")
             page.click("#btn-revive-ad")
             page.wait_for_timeout(150)
@@ -318,6 +319,7 @@ def run():
             page.wait_for_timeout(150)
             assert page.locator("#res-final-score").text_content() == pre_double_text
 
+            page.evaluate("() => sessionStorage.removeItem('football_quiz_rewarded_last_valued_ts')")
             page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'valued' }); }")
             page.click("#btn-double-score")
             page.wait_for_timeout(150)
@@ -347,6 +349,7 @@ def run():
             page.wait_for_timeout(150)
             assert page.locator("#btn-claim-streak").is_disabled()
             assert page.locator("#btn-streak-2x-ad").is_visible()
+            page.evaluate("() => sessionStorage.removeItem('football_quiz_rewarded_last_valued_ts')")
             page.click("#btn-streak-2x-ad")
             page.wait_for_timeout(150)
             assert not page.locator("#btn-streak-2x-ad").is_visible()
@@ -360,16 +363,19 @@ def run():
             page.wait_for_timeout(150)
             assert int(page.locator("#inv-hints").text_content()) == hints_before, "Undefined ad return must NOT grant sponsor drop"
 
+            page.evaluate("() => sessionStorage.removeItem('football_quiz_rewarded_last_valued_ts')")
             page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'valued' }); }")
             page.click("#btn-sponsor-drop")
             page.wait_for_timeout(150)
             assert int(page.locator("#inv-hints").text_content()) == hints_before + 1
 
+            page.evaluate("() => sessionStorage.removeItem('football_quiz_rewarded_last_valued_ts')")
             page.click("#btn-daily-supply-2x")
             page.wait_for_timeout(150)
             assert int(page.locator("#inv-hints").text_content()) == hints_before + 3
 
             # Theme 24h ad trial (strictly gated)
+            page.evaluate("() => sessionStorage.removeItem('football_quiz_rewarded_last_valued_ts')")
             page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'closed' }); }")
             page.click('button[data-theme-id="emerald_pitch"]')
             page.wait_for_timeout(150)
@@ -380,6 +386,7 @@ def run():
             page.wait_for_timeout(150)
             assert page.evaluate("document.body.dataset.theme || ''") == "", "Generic completion must not activate theme trial"
 
+            page.evaluate("() => sessionStorage.removeItem('football_quiz_rewarded_last_valued_ts')")
             page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'valued' }); }")
             page.click('button[data-theme-id="emerald_pitch"]')
             page.wait_for_timeout(150)
@@ -399,6 +406,7 @@ def run():
             assert page.evaluate("document.body.dataset.theme") == "emerald_pitch"
             assert "Daily:" in page.locator("#mission-title").text_content() or "Daily Hat-Trick" in page.locator("#mission-title").text_content()
             assert page.locator("#btn-streak-repair-ad").is_visible()
+            page.evaluate("() => sessionStorage.removeItem('football_quiz_rewarded_last_valued_ts')")
             page.evaluate("() => { window.show_12360467 = async () => ({ reward_event_type: 'valued' }); }")
             page.click("#btn-streak-repair-ad")
             page.wait_for_timeout(150)

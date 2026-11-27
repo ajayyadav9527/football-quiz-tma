@@ -2,18 +2,54 @@
 let monetagPromise;
 
 export const HEADER_AD_CREATIVES = [
-  { tag: '[SPONSOR]', icon: '⚽', text: 'Apex Football Quiz sponsor offer', cta: 'Visit sponsor ↗' },
-  { tag: '[SPONSOR]', icon: '🏆', text: 'Featured sponsor offer', cta: 'Visit sponsor ↗' },
-  { tag: '[SPONSOR]', icon: '⚡', text: 'Explore a sponsor offer', cta: 'Visit sponsor ↗' },
-  { tag: '[SPONSOR]', icon: '🔥', text: 'Support Apex Football Quiz', cta: 'Visit sponsor ↗' }
+  { tag: '[PROMOTED]', icon: '⚽', text: 'Browse a promoted offer', cta: 'Open promoted link' },
+  { tag: '[PROMOTED]', icon: '🏆', text: 'Browse a promoted offer', cta: 'Open promoted link' },
+  { tag: '[PROMOTED]', icon: '⚡', text: 'Browse a promoted offer', cta: 'Open promoted link' },
+  { tag: '[PROMOTED]', icon: '🔥', text: 'Browse a promoted offer', cta: 'Open promoted link' }
 ];
 
 export const HEADER_AD_INTERVAL_MS = 8000;
 export const HEADER_AD_SMARTLINK = 'https://www.profitablecpmrate.com/fptf61s1k?key=c6c4c05ef1c8dfb208da70557431b997';
 export const MONETAG_ZONE = '12360467';
+export const HEADER_SMARTLINK_COOLDOWN_MS = 60_000;
+export const REWARDED_AD_COOLDOWN_MS = 60_000;
 
 export function getNextAdIndex(currentIndex, totalCount) {
   return (currentIndex + 1) % totalCount;
+}
+
+export function canOpenHeaderSmartlink(now = Date.now(), storage) {
+  try {
+    const targetStorage = storage ?? globalThis.sessionStorage;
+    const lastOpened = Number(targetStorage?.getItem('football_quiz_partner_link_last_ts') || 0);
+    return !lastOpened || now - lastOpened >= HEADER_SMARTLINK_COOLDOWN_MS;
+  } catch {
+    return true;
+  }
+}
+
+export function markHeaderSmartlinkOpened(now = Date.now(), storage) {
+  try {
+    const targetStorage = storage ?? globalThis.sessionStorage;
+    targetStorage?.setItem('football_quiz_partner_link_last_ts', String(now));
+  } catch {}
+}
+
+export function canShowRewardedAd(now = Date.now(), storage) {
+  try {
+    const targetStorage = storage ?? globalThis.sessionStorage;
+    const lastValued = Number(targetStorage?.getItem('football_quiz_rewarded_last_valued_ts') || 0);
+    return !lastValued || now - lastValued >= REWARDED_AD_COOLDOWN_MS;
+  } catch {
+    return true;
+  }
+}
+
+export function markRewardedAdValued(now = Date.now(), storage) {
+  try {
+    const targetStorage = storage ?? globalThis.sessionStorage;
+    targetStorage?.setItem('football_quiz_rewarded_last_valued_ts', String(now));
+  } catch {}
 }
 
 // Track head/existing Monetag SDK script state as early as possible
@@ -43,6 +79,7 @@ function buildRewardPayload(requestVar) {
 
 function normalizeRewardOutcome(res) {
   if (completedMonetagReward(res)) {
+    markRewardedAdValued();
     return { completed: true, reward_event_type: 'valued', raw: res };
   }
   return {
@@ -126,6 +163,9 @@ function waitForExistingSdk(existingScript, functionName, timeoutMs) {
 }
 
 export async function showMonetagRewarded({ zone, scriptUrl, requestVar = 'quiz_reward', timeoutMs = 4500 } = {}) {
+  if (!canShowRewardedAd()) {
+    return { completed: false, reward_event_type: 'cooldown', reason: 'Please wait before requesting another rewarded ad.' };
+  }
   const targetZone = zone || MONETAG_ZONE;
   const functionName = 'show_' + targetZone;
   if (!/^\d+$/.test(targetZone)) {
@@ -207,6 +247,8 @@ export async function showMonetagRewarded({ zone, scriptUrl, requestVar = 'quiz_
 }
 
 export function triggerHeaderSmartlink() {
+  if (!canOpenHeaderSmartlink()) return false;
+  markHeaderSmartlinkOpened();
   try {
     const tg = window.Telegram?.WebApp;
     if (tg && typeof tg.openLink === 'function') {
@@ -214,7 +256,9 @@ export function triggerHeaderSmartlink() {
     } else {
       window.open(HEADER_AD_SMARTLINK, '_blank', 'noopener,noreferrer');
     }
+    return true;
   } catch {
     window.open(HEADER_AD_SMARTLINK, '_blank', 'noopener,noreferrer');
+    return true;
   }
 }
