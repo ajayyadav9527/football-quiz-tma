@@ -30,6 +30,7 @@ INIT_SPY_SCRIPT = """
     tgOpenLinkCalls: [],
     tgOpenTelegramLinkCalls: [],
     tgShareToStoryCalls: [],
+    copiedText: '',
     dialogs: []
   };
   window.open = (url, target, features) => {
@@ -336,6 +337,25 @@ def run():
             page.click("#btn-share-result")
             share_links = page.evaluate("window.__e2eSpies.tgOpenTelegramLinkCalls")
             assert len(share_links) == 1 and "startapp%3Dbeat_" in share_links[0]
+
+            page.evaluate("window.__e2eSpies.tgOpenLinkCalls = [];")
+            page.click("#btn-share-whatsapp")
+            whatsapp_links = page.evaluate("window.__e2eSpies.tgOpenLinkCalls")
+            assert len(whatsapp_links) == 1 and "api.whatsapp.com/send?text=" in whatsapp_links[0] and "%3Fbeat%3D" in whatsapp_links[0]
+
+            page.evaluate("window.__e2eSpies.tgOpenLinkCalls = [];")
+            page.click("#btn-share-x")
+            x_links = page.evaluate("window.__e2eSpies.tgOpenLinkCalls")
+            assert len(x_links) == 1 and "twitter.com/intent/tweet" in x_links[0] and "%3Fbeat%3D" in x_links[0]
+
+            page.evaluate("""() => {
+              Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+                writeText: async text => { window.__e2eSpies.copiedText = String(text); }
+              }});
+            }""")
+            page.click("#btn-copy-challenge")
+            copied_link = page.evaluate("window.__e2eSpies.copiedText")
+            assert "football-quiz-tma/" in copied_link and "?beat=" in copied_link
 
             page.evaluate("window.__e2eSpies.openCalls = []; window.__e2eSpies.tgOpenLinkCalls = [];")
             page.click("#btn-play-again")

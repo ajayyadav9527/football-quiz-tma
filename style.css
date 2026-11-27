@@ -729,6 +729,74 @@ body[data-theme="crimson_derby"] {
   margin-top: 8px;
 }
 
+.challenge-share-panel {
+  margin: 10px 0 12px;
+  padding: 10px;
+  border: 1px solid rgba(0, 243, 255, 0.24);
+  border-radius: 14px;
+  background: linear-gradient(125deg, rgba(8, 24, 49, 0.96), rgba(17, 39, 70, 0.9));
+  text-align: center;
+}
+
+.challenge-share-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.challenge-share-heading span:first-child,
+.challenge-share-heading span:last-child { color: var(--cyan); }
+
+.challenge-share-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.challenge-share-btn,
+.challenge-copy-btn {
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.challenge-share-btn--whatsapp { background: #168d52; }
+.challenge-share-btn--telegram { background: #147ead; }
+.challenge-share-btn--x { background: #111827; border: 1px solid #52617a; }
+
+.challenge-copy-btn {
+  margin: 6px auto 0;
+  padding-inline: 16px;
+  background: linear-gradient(110deg, #08a7c6, #d92e73);
+}
+
+#btn-copy-challenge {
+  width: auto;
+  margin: 6px auto 0;
+}
+
+.challenge-share-feedback {
+  min-height: 0;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.challenge-share-feedback:empty { display: none; }
+.stats-share-panel { margin-top: 16px; }
+
 .challenge-copy-link {
   padding: 8px;
   border: 1px solid var(--cyan);

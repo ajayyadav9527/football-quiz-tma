@@ -180,9 +180,17 @@
         <p class="challenge-result" id="challenge-result" role="status" hidden></p>
         <button class="buy-btn gold full-btn" id="btn-double-score" style="margin-bottom:8px;" hidden>🎬 WATCH AD: 2X MATCH SCORE</button>
         <button class="primary-btn" id="btn-play-again">⚽ PLAY AGAIN</button>
-        <button class="secondary-btn" id="btn-share-result" style="margin-top:8px;">📢 SHARE SCORE IN TELEGRAM</button>
-        <button class="secondary-btn" id="btn-copy-challenge" type="button">Copy browser challenge link</button>
-        <input id="challenge-copy-link" class="challenge-copy-link" aria-label="Browser challenge link" type="url" readonly hidden>
+        <section class="challenge-share-panel" aria-label="Share match result">
+          <div class="challenge-share-heading"><span aria-hidden="true">⚡</span><span>CHALLENGE A TEAMMATE // SHARE</span><span aria-hidden="true">⚡</span></div>
+          <div class="challenge-share-grid">
+            <button class="challenge-share-btn challenge-share-btn--whatsapp" id="btn-share-whatsapp" type="button">💬 WhatsApp</button>
+            <button class="challenge-share-btn challenge-share-btn--telegram" id="btn-share-result" type="button">✈️ Telegram</button>
+            <button class="challenge-share-btn challenge-share-btn--x" id="btn-share-x" type="button">𝕏 Share</button>
+          </div>
+          <button class="challenge-copy-btn" id="btn-copy-challenge" type="button">🔗 Copy Link</button>
+          <input id="challenge-copy-link" class="challenge-copy-link" aria-label="Browser challenge link" type="url" readonly hidden>
+          <p class="challenge-share-feedback" id="challenge-share-feedback" role="status" aria-live="polite"></p>
+        </section>
         <button class="secondary-btn" id="btn-share-story" style="margin-top:8px; border-color:var(--cyan); color:var(--cyan);" hidden>📸 SHARE TO STORY</button>
 
         <section class="cross-promo-strip" aria-label="More Free Mini Apps">
@@ -255,7 +263,17 @@
       <div class="record-row"><span>Missions Cleared</span><strong id="rec-missions">0 / 5</strong></div>
       <div class="record-row"><span>Daily Missions Today</span><strong id="rec-daily-missions">0 / 3</strong></div>
       <div class="record-row"><span>Login Streak</span><strong id="rec-login-streak">0 Days</strong></div>
-      <button class="primary-btn" id="btn-share-stats" style="margin-top:14px;">📢 CHALLENGE FRIENDS (+BONUS)</button>
+      <section class="challenge-share-panel stats-share-panel" aria-label="Share your quiz record">
+        <div class="challenge-share-heading"><span aria-hidden="true">⚽</span><span>BEAT MY BEST // SHARE</span><span aria-hidden="true">⚽</span></div>
+        <div class="challenge-share-grid">
+          <button class="challenge-share-btn challenge-share-btn--whatsapp" id="btn-share-stats-whatsapp" type="button">💬 WhatsApp</button>
+          <button class="challenge-share-btn challenge-share-btn--telegram" id="btn-share-stats" type="button">✈️ Telegram</button>
+          <button class="challenge-share-btn challenge-share-btn--x" id="btn-share-stats-x" type="button">𝕏 Share</button>
+        </div>
+        <button class="challenge-copy-btn" id="btn-share-stats-copy" type="button">🔗 Copy Link</button>
+        <input id="stats-copy-link" class="challenge-copy-link" aria-label="Quiz record challenge link" type="url" readonly hidden>
+        <p class="challenge-share-feedback" id="stats-share-feedback" role="status" aria-live="polite"></p>
+      </section>
       <button class="secondary-btn" id="btn-pin-home" style="margin-top:8px;" hidden>📲 ADD TO HOME SCREEN</button>
 
       <section class="cross-promo-strip" aria-label="More Free Mini Apps">

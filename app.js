@@ -445,6 +445,16 @@ if (typeof document !== 'undefined') {
     window.open(url, '_blank', 'noopener');
   }
 
+  function openExternalTarget(url) {
+    try {
+      if (tg && typeof tg.openLink === 'function') {
+        tg.openLink(url);
+        return;
+      }
+    } catch {}
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
   function applyInFlightAdLocks() {
     const locked = Boolean(adInFlightKey);
     const adBtns = [
@@ -1154,9 +1164,10 @@ if (typeof document !== 'undefined') {
   };
 
   // Share & Viral Referral Bonus
-  function shareGame({ preferStory = false, scoreOverride = 0 } = {}) {
+  function shareGame({ preferStory = false, scoreOverride = 0, channel = 'telegram' } = {}) {
     const challengeScore = Math.max(200, scoreOverride || state.best);
-    const url = buildShareUrl(challengeScore);
+    const telegramUrl = buildShareUrl(challengeScore);
+    const webUrl = buildWebChallengeUrl(challengeScore);
     const text = `⚽ Can you beat ${challengeScore} points in Apex Football Quiz? Pick a topic and play a timed round.`;
     if (!state.shareBonusClaimed) {
       state.shareBonusClaimed = true;
@@ -1169,13 +1180,44 @@ if (typeof document !== 'undefined') {
       try {
         tg.shareToStory('https://ajayyadav9527.github.io/football-quiz-tma/game_banner.png', {
           text,
-          widget_link: { url, name: 'Beat My Score ⚽' }
+          widget_link: { url: telegramUrl, name: 'Beat My Score ⚽' }
         });
         return;
       } catch {}
     }
-    const shareLink = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+    if (channel === 'whatsapp') {
+      openExternalTarget(`https://api.whatsapp.com/send?text=${encodeURIComponent(`${text} ${webUrl}`)}`);
+      return;
+    }
+    if (channel === 'x') {
+      openExternalTarget(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(webUrl)}`);
+      return;
+    }
+    const shareLink = `https://t.me/share/url?url=${encodeURIComponent(telegramUrl)}&text=${encodeURIComponent(text)}`;
     openTelegramTarget(shareLink);
+  }
+
+  async function copyChallengeUrl(scoreOverride, input, feedback, button) {
+    const score = Math.max(200, scoreOverride || state.best);
+    const url = buildWebChallengeUrl(score);
+    const originalLabel = button.textContent;
+    try {
+      await navigator.clipboard.writeText(url);
+      feedback.textContent = 'Challenge link copied.';
+      showToast('Challenge link copied.');
+      button.textContent = '✅ Copied';
+      window.setTimeout(() => { button.textContent = originalLabel; }, 1400);
+      return;
+    } catch {}
+
+    input.value = url;
+    input.hidden = false;
+    input.focus();
+    input.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    feedback.textContent = copied ? 'Challenge link copied.' : 'Link selected. Copy it to share.';
+    showToast(feedback.textContent);
   }
 
   // Cross-App Promotion Links
@@ -1219,23 +1261,20 @@ if (typeof document !== 'undefined') {
     window.scrollTo(0, 0);
   };
   $('#btn-share-result').onclick = () => shareGame({ scoreOverride: Math.max(matchScore, state.best) });
-  $('#btn-copy-challenge').onclick = async () => {
-    const url = buildWebChallengeUrl(matchScore);
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast('Browser challenge link copied.');
-    } catch {
-      const link = $('#challenge-copy-link');
-      link.value = url;
-      link.hidden = false;
-      link.focus();
-      link.select();
-    }
-  };
+  $('#btn-share-whatsapp').onclick = () => shareGame({ channel: 'whatsapp', scoreOverride: Math.max(matchScore, state.best) });
+  $('#btn-share-x').onclick = () => shareGame({ channel: 'x', scoreOverride: Math.max(matchScore, state.best) });
+  $('#btn-copy-challenge').onclick = (event) => copyChallengeUrl(
+    Math.max(matchScore, state.best), $('#challenge-copy-link'), $('#challenge-share-feedback'), event.currentTarget
+  );
   if ($('#btn-share-story')) {
     $('#btn-share-story').onclick = () => shareGame({ preferStory: true, scoreOverride: Math.max(matchScore, state.best) });
   }
   $('#btn-share-stats').onclick = () => shareGame({ scoreOverride: state.best });
+  $('#btn-share-stats-whatsapp').onclick = () => shareGame({ channel: 'whatsapp', scoreOverride: state.best });
+  $('#btn-share-stats-x').onclick = () => shareGame({ channel: 'x', scoreOverride: state.best });
+  $('#btn-share-stats-copy').onclick = (event) => copyChallengeUrl(
+    state.best, $('#stats-copy-link'), $('#stats-share-feedback'), event.currentTarget
+  );
   if ($('#btn-invite-friend')) $('#btn-invite-friend').onclick = () => shareGame({ scoreOverride: state.best });
 
   $('#btn-sound').onclick = () => {
