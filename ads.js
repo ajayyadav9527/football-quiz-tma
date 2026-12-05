@@ -74,7 +74,7 @@ function buildRewardPayload(requestVar) {
   const ymid = (typeof globalThis !== 'undefined' && globalThis.crypto?.randomUUID)
     ? globalThis.crypto.randomUUID()
     : `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-  return { type: 'end', ymid, requestVar, timeout: 10 };
+  return { ymid, requestVar };
 }
 
 function normalizeRewardOutcome(res) {
