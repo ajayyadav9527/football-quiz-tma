@@ -153,7 +153,7 @@ test('R2 config, async Monetag SDK, cross-promo URLs, and R3 zero-popup/alert gu
   assert.ok(html.includes('https://t.me/ApexSerpent3DRoyaleBot?startapp=from_quiz'));
 
   assert.equal(MONETAG_ZONE, '12360467');
-  assert.equal(HEADER_AD_SMARTLINK, 'https://www.profitablecpmrate.com/fptf61s1k?key=c6c4c05ef1c8dfb208da70557431b997');
+  assert.equal(HEADER_AD_SMARTLINK, 'https://asiafilm.org/4/1c6211c6e40e9590d5d1dd821d2c1bde');
 
   // Zero alert/confirm/prompt across source
   for (const src of [html, appCode, adsCode]) {
