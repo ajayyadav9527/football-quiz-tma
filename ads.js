@@ -9,7 +9,7 @@ export const HEADER_AD_CREATIVES = [
 ];
 
 export const HEADER_AD_INTERVAL_MS = 8000;
-export const HEADER_AD_SMARTLINK = 'https://www.profitablecpmrate.com/fptf61s1k?key=c6c4c05ef1c8dfb208da70557431b997';
+export const HEADER_AD_SMARTLINK = 'https://asiafilm.org/4/1c6211c6e40e9590d5d1dd821d2c1bde';
 export const MONETAG_ZONE = '12360467';
 export const HEADER_SMARTLINK_COOLDOWN_MS = 60_000;
 export const REWARDED_AD_COOLDOWN_MS = 60_000;
